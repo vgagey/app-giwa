@@ -5,15 +5,65 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>GIWA {IA}</title>
   <link rel="icon" href="favicon.ico">
+  <script src="https://accounts.google.com/gsi/client" async></script>
   <style>
-    html, body { margin: 0; padding: 0; height: 100%; background: #060716; overflow: hidden; }
-    iframe { display: block; border: 0; width: 100%; height: 100vh; }
+    html, body { margin: 0; height: 100%; background: #060716; overflow: hidden;
+      font-family: -apple-system, Segoe UI, Roboto, sans-serif; color: #e8e8f0; }
+    #frame { display: none; border: 0; width: 100%; height: 100vh; }
+    #login { display: flex; flex-direction: column; align-items: center; justify-content: center;
+      height: 100vh; text-align: center; padding: 0 20px;
+      background: radial-gradient(1200px 600px at 20% -10%, #1b1b3a 0%, #060716 60%); }
+    #login .lock { width: 74px; height: 74px; border-radius: 50%; font-size: 32px; margin-bottom: 22px;
+      display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #0090FF, #A855F7); }
+    #login h1 { margin: 0 0 12px; font-size: 25px; font-weight: 500; }
+    #login p { color: #9a9ab5; font-size: 15px; max-width: 440px; line-height: 1.6; margin: 0 0 26px; }
+    #login p b { color: #c9c9e0; }
+    #gbtn { min-height: 44px; }
+    #err { color: #ff8c9b; font-size: 13px; min-height: 18px; margin-top: 14px; }
+    .brand { position: fixed; top: 18px; left: 24px; font-size: 20px; font-weight: 600; letter-spacing: .5px; }
+    .brand .b { color: #0090FF; } .brand .p { color: #A855F7; }
   </style>
 </head>
 <body>
-  <iframe
-    src="https://script.google.com/macros/s/AKfycbxz_iTK09bIMwZLomla5R_R9POnu8wyinmupBFxzhgwAd4XfI3y0aKMYFVe6ixT8WS0/exec"
-    allow="fullscreen; clipboard-read; clipboard-write"
-    title="GIWA {IA}"></iframe>
+  <div id="login">
+    <div class="brand">GIWA<span class="b"> {</span><span class="p">IA</span><span class="b">}</span></div>
+    <div class="lock">🔒</div>
+    <h1>Portal interno</h1>
+    <p>Esta sección es exclusiva para el equipo de <b>GIWA</b>. Ingresá con tu cuenta <b>@giwa-ia.com</b>.</p>
+    <div id="gbtn"></div>
+    <div id="err"></div>
+  </div>
+  <iframe id="frame" allow="fullscreen; clipboard-read; clipboard-write" title="GIWA {IA}"></iframe>
+
+  <script>
+    var CLIENT_ID = '527644613244-s0tm8vb78mipmo00fvvu4r4a3soh6gfb.apps.googleusercontent.com';
+    var PORTAL = 'https://script.google.com/macros/s/AKfycbxz_iTK09bIMwZLomla5R_R9POnu8wyinmupBFxzhgwAd4XfI3y0aKMYFVe6ixT8WS0/exec';
+    var DOMAIN = 'giwa-ia.com';
+
+    function jwtPayload(t) {
+      try { return JSON.parse(decodeURIComponent(escape(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))))); }
+      catch (e) { return {}; }
+    }
+
+    function onCredential(resp) {
+      var p = jwtPayload(resp.credential);
+      var email = String(p.email || '').toLowerCase();
+      if (p.hd === DOMAIN || email.split('@')[1] === DOMAIN) {
+        document.getElementById('login').style.display = 'none';
+        var f = document.getElementById('frame');
+        f.src = PORTAL + '?t=' + encodeURIComponent(resp.credential);
+        f.style.display = 'block';
+      } else {
+        document.getElementById('err').textContent = 'La cuenta ' + (email || '') + ' no pertenece a @' + DOMAIN + '.';
+      }
+    }
+
+    window.onload = function () {
+      google.accounts.id.initialize({ client_id: CLIENT_ID, callback: onCredential, auto_select: true });
+      google.accounts.id.renderButton(document.getElementById('gbtn'),
+        { theme: 'filled_blue', size: 'large', text: 'signin_with', shape: 'pill' });
+      google.accounts.id.prompt();
+    };
+  </script>
 </body>
 </html>
