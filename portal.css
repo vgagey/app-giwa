@@ -1,0 +1,78 @@
+/* Portal de demos: misma paleta y tipografía que la web de GIWA (pages/assets/site.css) */
+:root{
+  --bg:#060716; --card:#0a0d26; --sup-modal:#052342;
+  --b-tenue:rgba(132,210,255,.12); --b-suave:rgba(58,184,255,.22);
+  --tx:#f0f4ff; --mt:#7a8ab0; --azul:#0090FF; --violeta:#A855F7; --rd:#ff6b6b; --ok:#3ecf8e;
+  --r:10px; --mono:"Courier New",Courier,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--mt);font:400 16px/1.65 Montserrat,Arial,sans-serif}
+body.sin-scroll{overflow:hidden}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--azul)}
+h1,h2,h3{margin:0 0 16px;color:var(--tx);font-weight:600;line-height:1.2;letter-spacing:-.01em}
+h1{font-size:clamp(30px,3.8vw,44px)}
+em{font-style:normal;color:var(--azul)}
+p{margin:0 0 16px}
+.cifra{font-family:var(--mono)}
+.ico{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(16px,4vw,48px);background:rgba(6,7,22,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--b-tenue)}
+.marca img{width:140px}
+.equipo{display:inline-flex;align-items:center;gap:8px;color:var(--mt);font-size:14px;text-decoration:none;transition:color .2s}
+.equipo:hover{color:var(--tx)}
+
+.in{max-width:1280px;margin:0 auto;padding:64px clamp(16px,4vw,48px) 80px}
+.sec{font-size:14px;font-weight:500;margin-bottom:14px}
+.lead{max-width:620px}
+.estado{margin-top:32px}
+
+/* Tarjetas: imagen, qué es, para qué sirve y el botón */
+.demos{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:24px;margin-top:40px}
+.demo{display:flex;flex-direction:column;overflow:hidden;background:var(--card);border:1px solid var(--b-tenue);border-radius:var(--r);transition:border-color .3s}
+.demo:hover{border-color:var(--b-suave)}
+.demo-prev{width:100%;aspect-ratio:16/9;object-fit:cover;object-position:top;border-bottom:1px solid var(--b-tenue)}
+.demo-cuerpo{display:flex;flex-direction:column;flex:1;padding:24px 26px 26px}
+.demo h2{font-size:20px;margin-bottom:6px}
+.demo-que{color:var(--tx);font-size:15px}
+.demo-para{font-size:14.5px}
+.demo-acc{margin-top:auto;padding-top:8px}
+.est{display:inline-flex;align-items:center;gap:8px;font-size:14px}
+.est::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:44px;padding:10px 24px;border:1px solid transparent;border-radius:4px;font:500 15px Montserrat,Arial,sans-serif;text-decoration:none;cursor:pointer;transition:opacity .2s,border-color .2s}
+.bp{background:var(--violeta);color:#060716}
+.bp:hover{opacity:.88}
+.bg{background:transparent;color:var(--tx);border-color:rgba(240,244,255,.25)}
+.bg:hover{border-color:var(--tx)}
+.btn:disabled{opacity:.6;cursor:default}
+
+/* Registro */
+.mo{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(6,7,22,.75);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.mo[hidden]{display:none}
+.md{width:100%;max-width:460px;max-height:calc(100vh - 32px);overflow:auto;background:var(--sup-modal);border:1px solid var(--b-suave);border-radius:var(--r);padding:26px}
+.mh{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:8px}
+.mh h2{font-size:22px;margin:0}
+.x{width:36px;height:36px;border:0;background:none;color:var(--mt);font-size:26px;line-height:1;cursor:pointer}
+.x:hover{color:var(--tx)}
+.nota{font-size:14px;margin-bottom:22px}
+.nota b{color:var(--tx);font-weight:500}
+.fg{display:block;margin-bottom:16px}
+.fl{display:block;color:var(--tx);font-size:13px;font-weight:500;margin-bottom:6px}
+.fc{width:100%;min-height:44px;padding:10px 12px;border:1px solid transparent;border-radius:8px;background:var(--bg);color:var(--tx);font:400 15px Montserrat,Arial,sans-serif}
+.fc.cifra{font-family:var(--mono)}
+.fc:focus{outline:0;border-color:var(--azul)}
+.acepta{display:flex;gap:10px;align-items:flex-start;color:var(--tx);font-size:13px}
+.acepta input{margin-top:3px}
+.aviso{margin:16px 0 0;font-size:14px;color:var(--rd)}
+.mf{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:12px;margin-top:24px}
+.trampa{position:absolute;left:-9999px}
+
+.pie{max-width:1280px;margin:0 auto;padding:28px clamp(16px,4vw,48px);border-top:1px solid var(--b-tenue);font-size:14px}
+.pie a{color:var(--mt)}
+
+@media (max-width:560px){
+  .in{padding-top:40px}
+  .demos{grid-template-columns:minmax(0,1fr)}
+  .demo-acc .btn,.mf .btn{width:100%}
+}
