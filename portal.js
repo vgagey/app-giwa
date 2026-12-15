@@ -1,7 +1,7 @@
 /* Portal de demos. Las demos salen de la hoja «Demos» de la planilla GIWA · Accesos Demos (API de GIWA - WEB/api).
    Demo_Acceso: Abierta = entra directo · Registro = deja sus datos una vez (van a la hoja Solicitudes) · Privada = sólo el equipo. */
 (function () {
-  var API = 'https://script.google.com/macros/s/AKfycbyz5Ls8V82rhw46viY9YZrwL_v59tiiOGmshU9_WG4bFDjFfUGld1JFIpC7RHL-FxscJg/exec';
+  var API = 'https://script.google.com/macros/s/AKfycbzWCaQA7M-9hqMRGVmHukGbpa3nrHOexUr6SJ-amC9DdrDOjzkoM1mDleJxBq3OSSYt-w/exec';
   var CLAVE = 'giwa-demos-registro';
   var $ = function (id) { return document.getElementById(id); };
   var elegida = null;
